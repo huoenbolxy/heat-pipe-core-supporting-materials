@@ -1,0 +1,32 @@
+CALCULATION AND DATA-PROCESSING WORKFLOW
+
+Scope: a description of the existing manuscript calculations and examples of processing their saved outputs. This file does not launch a new COMSOL calculation.
+
+1. Define the physical regions.
+   The single sodium heat pipe contains the pipe wall, liquid-saturated wick and vapor core. Its axial lengths and radii are listed in geometry_parameters.csv. The core contains fuel, matrix, beryllium oxide and explicit pipe walls as distinct solid regions.
+
+2. Define each conductivity case.
+   Use case_definitions.csv. In the single pipe, the conductivity change is assigned to the wall. The degraded case uses different prescribed conductivity states in the evaporator, adiabatic section and condenser. In the core, the conductivity state is assigned to the matrix and pipe walls. These case comparisons do not add irradiation swelling or creep.
+
+3. Obtain the steady single-pipe thermal and flow fields.
+   Apply the heat input and condenser cooling described in the manuscript. Solve vapor transport, liquid return and heat transfer. The representative axial samples in this package are from the existing 8.318 kW calculation. Wall and vapor temperatures are separate physical quantities.
+
+4. Obtain pipe-wall deformation from the temperature field.
+   Transfer the corresponding pipe temperature field to the wall-mechanics calculation with the stated end constraints. data/pipe_wall_extrema.csv contains the saved wall-temperature extrema and maximum total wall displacement for the four cases. Total displacement denotes the magnitude of the displacement vector, not an axial or radial component.
+
+5. Perform the separate single-step geometry-feedback comparison.
+   In the original study, wall displacement is used to update the pipe geometry once. Heat transfer and flow are then solved again at the same heat input. This is one geometry update, not an iterated two-way coupling procedure. The underlying feedback curves are not included in this small package.
+
+6. Supply the core cooling-temperature input.
+   The evaporator inner-wall temperature obtained from the corresponding pipe case supplies the prescribed inner-wall cooling temperature for the core. Temperature information passes from the pipe calculation to the core calculation in one direction.
+
+7. Obtain core temperature and deformation.
+   Solve core heat conduction with fuel heating, then use the corresponding core temperature field for solid mechanics. Preserve the fuel, matrix, beryllium oxide and pipe-wall regions separately. data/core_summary.csv contains stored scalar outputs for the four cases, not a complete spatial field.
+
+8. Evaluate the displayed regional stress quantity.
+   For each named solid region, divide the integral of local von Mises stress over its undeformed volume by that same reference volume. The numerator, denominator and corresponding stress are in data/solid_stress_integrals.csv. This quantity is not the local peak stress. Pipe wall and matrix are evaluated separately.
+
+9. Process the saved numerical outputs.
+   Run python scripts/postprocess_examples.py. It checks the stress integral/volume relation and calculates differences and ratios between the paired conductivity states. It reads the supplied CSV files only and requires no third-party Python package or COMSOL installation. New output files are written to outputs/.
+
+The small axial sample is a selection of actual saved rows, without interpolation or rescaling. It must not be used to recompute whole-field extrema or claim that all spatial data are supplied. This package contains partial geometry code, selected saved outputs and a working post-processing example; it is not a complete COMSOL project.

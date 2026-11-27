@@ -1,0 +1,9 @@
+parameter,value,unit
+evaporator_length,0.42,m
+adiabatic_section_length,1.84,m
+condenser_length,1.64,m
+total_pipe_length,3.90,m
+vapor_core_radius,6.3,mm
+wick_thickness,0.8,mm
+pipe_wall_thickness,0.4,mm
+pipe_outer_radius,7.5,mm

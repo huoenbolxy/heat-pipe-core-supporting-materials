@@ -1,0 +1,6 @@
+*.mph
+*.opju
+*.opj
+__pycache__/
+outputs/
+example_outputs/

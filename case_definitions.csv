@@ -1,0 +1,5 @@
+case_id,material,conductivity_state,pipe_assignment,core_assignment
+Mo13Re_unirradiated,Mo-13Re,unirradiated,wall only; wick and sodium unchanged,matrix and explicit pipe walls; fuel and BeO unchanged
+Mo13Re_degraded,Mo-13Re,degraded,wall only; wick and sodium unchanged,matrix and explicit pipe walls; fuel and BeO unchanged
+SiC_unirradiated,SiC,unirradiated,wall only; wick and sodium unchanged,matrix and explicit pipe walls; fuel and BeO unchanged
+SiC_degraded,SiC,degraded,wall only; wick and sodium unchanged,matrix and explicit pipe walls; fuel and BeO unchanged
